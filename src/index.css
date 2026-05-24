@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400;1,700&display=swap');
+
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+
+    --background: 330 100% 96%;
+    --foreground: 0 0% 6%;
+    --card: 0 0% 96%;
+    --card-foreground: 0 0% 6%;
+    --popover: 0 0% 98%;
+    --popover-foreground: 0 0% 6%;
+    --primary: 328 100% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 93%;
+    --secondary-foreground: 0 0% 6%;
+    --muted: 0 0% 93%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 270 100% 50%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+    --ring: 328 100% 50%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 280 60% 4%;
+    --foreground: 300 20% 96%;
+    --card: 280 40% 7%;
+    --card-foreground: 300 20% 96%;
+    --popover: 280 40% 7%;
+    --popover-foreground: 300 20% 96%;
+    --primary: 328 100% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 280 30% 10%;
+    --secondary-foreground: 300 20% 96%;
+    --muted: 280 30% 10%;
+    --muted-foreground: 300 10% 60%;
+    --accent: 270 100% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 280 20% 16%;
+    --input: 280 20% 16%;
+    --ring: 328 100% 54%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+    outline-color: hsl(var(--ring) / 0.5);
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+  }
+
+  /* Ensure Tailwind text/bg/border utility colors based on CSS vars actually render */
+  .text-primary { color: hsl(var(--primary)); }
+  .text-primary-foreground { color: hsl(var(--primary-foreground)); }
+  .bg-primary { background-color: hsl(var(--primary)); }
+  .bg-primary\/10 { background-color: hsl(var(--primary) / 0.1); }
+  .bg-primary\/20 { background-color: hsl(var(--primary) / 0.2); }
+  .bg-primary\/25 { background-color: hsl(var(--primary) / 0.25); }
+  .bg-primary\/30 { background-color: hsl(var(--primary) / 0.3); }
+  .bg-primary\/40 { background-color: hsl(var(--primary) / 0.4); }
+  .bg-primary\/50 { background-color: hsl(var(--primary) / 0.5); }
+  .bg-primary\/60 { background-color: hsl(var(--primary) / 0.6); }
+  .bg-accent\/15 { background-color: hsl(var(--accent) / 0.15); }
+  .bg-accent\/8 { background-color: hsl(var(--accent) / 0.08); }
+  .bg-accent\/20 { background-color: hsl(var(--accent) / 0.2); }
+  .bg-card { background-color: hsl(var(--card)); }
+  .text-foreground { color: hsl(var(--foreground)); }
+  .text-muted-foreground { color: hsl(var(--muted-foreground)); }
+  .bg-background { background-color: hsl(var(--background)); }
+  .border-border { border-color: hsl(var(--border)); }
+  .bg-border { background-color: hsl(var(--border)); }
+  .bg-white\/10 { background-color: rgb(255 255 255 / 0.1); }
+  .bg-white\/20 { background-color: rgb(255 255 255 / 0.2); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--primary) / 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.7);
+}
