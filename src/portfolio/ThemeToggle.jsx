@@ -1,33 +1,33 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+
+// eslint-disable-next-line no-unused-vars
+void motion;
 import { Sun, Moon } from 'lucide-react';
 
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
   const [animating, setAnimating] = useState(false);
 
   useEffect(() => {
     const stored = localStorage.getItem('theme');
-    const dark = stored ? stored === 'dark' : true;
-    // Avoid setting state inside effect body synchronously
-    requestAnimationFrame(() => {
-      setIsDark(dark);
-      document.documentElement.classList.toggle('dark', dark);
-    });
+    const prefersDark = window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+    const dark = stored ? stored === 'dark' : prefersDark;
+
+    setIsDark(dark);
+    document.documentElement.classList.toggle('dark', dark);
   }, []);
 
   const toggle = () => {
     if (animating) return;
+
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle('dark', next);
+    localStorage.setItem('theme', next ? 'dark' : 'light');
+
     setAnimating(true);
-    setTimeout(() => {
-      setIsDark(prev => {
-        const next = !prev;
-        document.documentElement.classList.toggle('dark', next);
-        localStorage.setItem('theme', next ? 'dark' : 'light');
-        return next;
-      });
-      setTimeout(() => setAnimating(false), 500);
-    }, 150);
+    setTimeout(() => setAnimating(false), 500);
   };
 
   return (

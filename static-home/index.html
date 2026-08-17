@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Valentina Reyes — Portfolio</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      integrity="sha512-Avb2QiuDEEvB4Qd8k3wXHq6y0KpWk3eGm7gY1yVxv9pVYx4fQx2w1o8x2m9kVd4t7h4n2w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Local styles -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <style>
+      /* Small Tailwind defaults so the CDN theme doesn’t fight our CSS vars */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar" id="siteNav">
+      <div class="nav-inner">
+        <a class="logo" href="#home">
+          Valentina <span class="logo-accent">Reyes</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <span class="nav-pill" aria-hidden="true"></span>
+          <a class="nav-link active" href="#home">Home</a>
+          <a class="nav-link" href="#about">About</a>
+          <a class="nav-link" href="#work">My Work</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-right">
+          <button
+            class="mobile-btn"
+            type="button"
+            aria-label="Open menu"
+            id="mobileMenuBtn"
+          >
+            <span class="hamburger" aria-hidden="true"></span>
+          </button>
+
+          <button
+            class="mobile-btn"
+            type="button"
+            aria-label="Toggle theme"
+            id="themeToggle"
+            title="Toggle theme"
+          >
+            <i class="fa-solid fa-sun" id="themeIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <a class="mobile-link" href="#home">Home</a>
+        <a class="mobile-link" href="#about">About</a>
+        <a class="mobile-link" href="#work">My Work</a>
+        <a class="mobile-link" href="#contact">Contact</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="page">
+      <section class="hero" id="home">
+        <div class="bg-blobs" aria-hidden="true">
+          <div class="blob b1" aria-hidden="true"></div>
+          <div class="blob b2" aria-hidden="true"></div>
+          <div class="blob b3" aria-hidden="true"></div>
+
+          <div class="grid-overlay" aria-hidden="true"></div>
+        </div>
+
+        <div class="container hero-grid hero-content">
+          <div class="hero-text">
+            <div class="pill">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="spark">Welcome — Editorial &amp; Storytelling</span>
+            </div>
+
+            <h1 class="hero-title">Valentina Reyes</h1>
+
+            <!-- Typewriter -->
+            <div class="typewriter" aria-label="Professional titles">
+              <span id="typewriterText">&nbsp;</span>
+              <span class="cursor" aria-hidden="true">|</span>
+            </div>
+
+            <p class="hero-desc">
+              A modern journalist crafting elegant, human-centered stories across culture,
+              entertainment, and insight-driven reporting.
+            </p>
+
+            <div class="cta-row" role="group" aria-label="Call to action">
+              <a href="#work" class="btn btn-primary">
+                View My Work
+              </a>
+              <a href="#contact" class="btn btn-ghost">
+                Get in Touch
+              </a>
+            </div>
+          </div>
+
+          <!-- Portrait + tags -->
+          <div class="flex flex-col items-center justify-center">
+            <div class="hero-portrait">
+              <div class="portrait-glow" aria-hidden="true"></div>
+
+              <div class="portrait-frame">
+                <img
+                  class="portrait-img"
+                  src="./assets/journalism.jpg"
+                  alt="Portrait of Valentina Reyes"
+                />
+                <div class="portrait-overlay" aria-hidden="true"></div>
+
+                <!-- Animated thin ring -->
+                <div class="portrait-side-ring" aria-hidden="true"></div>
+              </div>
+
+              <!-- Floating tags -->
+              <div class="badge badge-left">
+                <p class="badge-kicker">Kudos</p>
+                <p class="badge-title">Award-winning Journalist</p>
+              </div>
+              <div class="badge badge-right">
+                <p class="badge-kicker">Impact</p>
+                <p class="badge-title">200+ Articles Published</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional scroll cue -->
+        <button class="scroll-cue" type="button" onclick="document.getElementById('about')?.scrollIntoView({behavior:'smooth'})">
+          <div class="scroll-label">Scroll</div>
+          <div class="chev" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></div>
+        </button>
+      </section>
+
+      <!-- Minimal anchors for nav targets -->
+      <section id="about" class="section" aria-label="About" style="padding-top:40px"></section>
+      <section id="work" class="section" aria-label="My Work" style="padding-top:40px"></section>
+      <section id="contact" class="section" aria-label="Contact" style="padding-top:40px"></section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+

@@ -3,6 +3,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
+// eslint-disable-next-line no-unused-vars
+void motion;
+
 const navLinks = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
@@ -43,8 +46,8 @@ export default function Navbar() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-background/70 backdrop-blur-2xl border-b border-border/30 shadow-sm'
-          : 'bg-transparent'
+          ? 'bg-background/80 backdrop-blur-xl border border-[#2A1A2A] shadow-[0_20px_60px_rgba(0,0,0,0.35)]'
+          : 'bg-background/60 backdrop-blur-xl border border-transparent'
       }`}
     >
       <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-18">
@@ -58,7 +61,7 @@ export default function Navbar() {
         </a>
 
         {/* Desktop center links */}
-        <div className="hidden md:flex items-center gap-1 bg-white/5 dark:bg-white/5 backdrop-blur-sm border border-border/30 rounded-full px-2 py-1.5">
+        <div className="hidden md:flex items-center gap-1 bg-background/70 backdrop-blur-xl border border-[#2A1A2A] rounded-full px-2 py-1.5">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -67,17 +70,23 @@ export default function Navbar() {
               className={`relative px-4 py-1.5 text-sm font-medium rounded-full transition-all duration-300 ${
                 active === link.href.slice(1)
                   ? 'text-primary-foreground'
-                  : 'text-muted-foreground hover:text-foreground'
+                  : 'text-muted-foreground hover:text-white'
               }`}
             >
               {active === link.href.slice(1) && (
                 <motion.div
                   layoutId="nav-pill"
-                  className="absolute inset-0 bg-primary rounded-full"
+                  className="absolute inset-0 bg-[#FF007F] rounded-full"
                   transition={{ type: 'spring', stiffness: 500, damping: 40 }}
                 />
               )}
-              <span className="relative z-10">{link.label}</span>
+              <span
+                className={`relative z-10 transition-colors ${
+                  active === link.href.slice(1) ? 'text-white' : 'text-inherit'
+                }`}
+              >
+                {link.label}
+              </span>
             </a>
           ))}
         </div>

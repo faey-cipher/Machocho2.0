@@ -1,9 +1,57 @@
-import { useInView, motion } from 'framer-motion';
+import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
+
+// eslint-disable-next-line no-unused-vars
+void motion;
 import { Pen, Music, Drama, Sparkles } from 'lucide-react';
 
+// Custom Instagram SVG Icon
+const InstagramIcon = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
+// Custom TikTok SVG Icon
+const TikTokIcon = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-5.2-1.74 2.89 2.89 0 0 1 2.31-2.22V8.2a6.34 6.34 0 0 0-1 .08 6.34 6.34 0 1 0 7.34 6.25V8.58a8.27 8.27 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.01z" />
+  </svg>
+);
+
+const socialLinks = [
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/_.sarafinah/',
+    icon: InstagramIcon,
+    hoverGlow: 'hover:border-[#E1306C] hover:text-[#E1306C] hover:shadow-[0_0_20px_rgba(225,48,108,0.35)]',
+  },
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@_.sarafina',
+    icon: TikTokIcon,
+    hoverGlow: 'hover:border-[#00F2FE] hover:text-[#00F2FE] hover:shadow-[0_0_20px_rgba(0,242,254,0.35)]',
+  },
+];
+
 const disciplines = [
-  { icon: Pen, title: 'Journalism', description: 'Investigating stories that matter — from investigative features to cultural commentary.' },
+  { icon: Pen, title: 'Endorsements', description: 'Connecting values with audiences-strategic brand ambassadorship and creative collaborations.' },
   { icon: Sparkles, title: 'Dance', description: 'Classical and contemporary movement. Body and emotion in constant conversation.' },
   { icon: Music, title: 'Music', description: 'Vocalist trained across genres. Vulnerability meets power on every stage.' },
   { icon: Drama, title: 'Acting', description: 'Stage and screen, method and instinct — authentic emotional connection and craft.' },
@@ -14,9 +62,9 @@ export default function AboutSection({ portraitImage, journalismImage }) {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="about" className="py-16 md:py-24 relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute right-0 top-1/2 w-[400px] h-[400px] rounded-full bg-accent/8 blur-[100px]" />
+    <section id="about" className="py-24 md:py-36 relative overflow-hidden bg-transparent">
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#FF007F]/25 blur-[130px]" />
       </div>
 
       <div ref={ref} className="relative z-10 max-w-6xl mx-auto px-5 md:px-8">
@@ -41,7 +89,7 @@ export default function AboutSection({ portraitImage, journalismImage }) {
             className="relative max-w-sm mx-auto lg:mx-0"
           >
             <div className="aspect-[3/4] rounded-3xl overflow-hidden">
-              <img src={portraitImage} alt="Valentina Reyes" className="w-full h-full object-cover" />
+              <img src={portraitImage} alt="Sarafina Machocho" className="w-full h-full object-cover" />
             </div>
             <motion.div
               initial={{ opacity: 0, scale: 0.85 }}
@@ -61,25 +109,36 @@ export default function AboutSection({ portraitImage, journalismImage }) {
             transition={{ duration: 0.8, delay: 0.25 }}
           >
             <p className="text-lg text-foreground leading-relaxed mb-5">
-              I'm <strong>Sarafina Machocho</strong> — a storyteller who refuses to be defined by a single medium.
-              Born in Buenos Aires and trained across three continents, I've spent over a decade weaving
-              narratives through writing, movement, melody, and character.
+              I'm <strong>Sarafina Machocho</strong> — a storyteller and creative building a brand grounded in authenticity,
+              purpose, and meaningful expression. Refusing to be defined by a single medium,
+              I use media as a tool to connect genuinely and drive positive influence.
             </p>
             <p className="text-muted-foreground leading-relaxed mb-5">
-              My journalism has been featured in leading publications, exploring culture, identity, and the
-              human condition. On stage, I transform those same themes into visceral performances.
+              For me, being in the public eye means standing for something beyond myself.
+              Whether through performance, communication, or brand partnerships,
+              I aim to create work that resonates deeply and inspires real connection.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Every art form is simply a different dialect of the same truth. My mission is to find
-              the story that needs to be told and deliver it through whichever medium speaks loudest.
+              Every art form is simply a different dialect of the same truth.
+              My mission is to remain visible for the right reasons,
+              using my platform to tell stories that matter and create a lasting impact.
             </p>
 
-            <div className="flex gap-8 mt-8 pt-8 border-t border-border">
-              {[['12+', 'Years Experience'], ['50+', 'Performances'], ['200+', 'Articles Published']].map(([num, label]) => (
-                <div key={label}>
-                  <span className="text-3xl font-serif font-bold text-primary">{num}</span>
-                  <p className="text-xs text-muted-foreground mt-1">{label}</p>
-                </div>
+            {/* Social Media Links */}
+            <div className="flex items-center gap-4 mt-8 pt-8 border-t border-border">
+              {socialLinks.map(({ name, href, icon: Icon, hoverGlow }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  className={`flex items-center justify-center w-12 h-12 rounded-full
+                             border border-border bg-background/50 text-muted-foreground
+                             transition-all duration-300 hover:-translate-y-1 ${hoverGlow}`}
+                >
+                  <Icon className="w-5 h-5" />
+                </a>
               ))}
             </div>
           </motion.div>

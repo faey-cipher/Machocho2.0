@@ -1,15 +1,18 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef } from 'react';
-import { Mail, MessageCircle, ArrowUpRight } from 'lucide-react';
+
+// eslint-disable-next-line no-unused-vars
+void motion;
+import { Mail, MessageCircle, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 export default function ContactSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="contact" className="py-16 md:py-24 relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-primary/8 blur-[80px]" />
+    <section id="contact" className="py-24 md:py-36 relative overflow-hidden bg-transparent">
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-[#FF007F]/25 blur-[130px]" />
       </div>
 
       <div ref={ref} className="relative z-10 max-w-4xl mx-auto px-5 md:px-8 text-center">
@@ -17,70 +20,122 @@ export default function ContactSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
+          className="text-center max-w-lg mx-auto"
         >
-          <span className="text-xs uppercase tracking-[0.25em] text-primary font-semibold">Get in Touch</span>
-          <h2 className="font-serif font-bold mt-4 leading-[1.05]" style={{ fontSize: 'clamp(2.5rem, 8vw, 6rem)' }}>
-            Let's{' '}
-            <em className="not-italic text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-              Collaborate
-            </em>
+          {/* Main Heading with Serif Typography and Pink Italic Accent */}
+          <h2 
+            className="font-serif font-bold text-white leading-[0.95] tracking-tight" 
+            style={{ fontSize: 'clamp(2.75rem, 8vw, 5.5rem)' }}
+          >
+            Let's <br />
+            make <br />
+            <span className="italic font-normal text-[#f349dc] block mt-1">
+              something
+            </span>
+            <span className="italic font-normal text-[#ff33cc] block">
+              together.
+            </span>
           </h2>
-          <p className="text-muted-foreground text-base md:text-lg mt-5 max-w-md mx-auto leading-relaxed">
-            Whether it's a story to tell, a stage to share, or a vision to bring to life — I'd love to hear from you.
+
+          {/* Description Text */}
+          <p className="text-zinc-400 text-base md:text-lg mt-8 max-w-md mx-auto leading-relaxed font-normal">
+            Bookings, interviews, collaborations — drop a line and I'll get back within 48 hours.
           </p>
         </motion.div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-12">
           {/* Email */}
-          <motion.a
-            href="mailto:sarafina@example.com"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.25, duration: 0.6 }}
-            whileHover={{ scale: 1.02, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="group relative flex items-center gap-4 px-7 py-5 rounded-2xl overflow-hidden
-                       bg-primary text-primary-foreground shadow-lg shadow-primary/25
-                       hover:shadow-xl hover:shadow-primary/35 transition-shadow duration-300"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary via-accent to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[length:200%] group-hover:bg-right" />
-            <div className="relative flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center flex-shrink-0">
-                <Mail className="w-5 h-5" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs uppercase tracking-wider opacity-75">Email</p>
-                <p className="font-semibold text-sm">sarafina@example.com</p>
-              </div>
-              <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all duration-300 ml-1" />
-            </div>
+
+              <motion.a
+                    href="mailto:hello@avarivera.com"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={isInView ? { opacity: 1, y: 0 } : {}}
+                    transition={{ delay: 0.25, duration: 0.6 }}
+                    whileHover={{ scale: 1.02, y: -2 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="group relative flex flex-col justify-between p-7 rounded-3xl overflow-hidden
+                              bg-card/60 backdrop-blur-md text-white border border-white/10
+                              hover:border-[#fa43d2] hover:shadow-[0_0_30px_rgba(255,42,133,0.35)]
+                              transition-all duration-300 w-full max-w-sm"
+                  >
+
+                    {/* Top Header Row: Icon on left, Arrow on right */}
+                          <div className="flex items-start justify-between w-full mb-8">
+                            {/* Pink Gradient App Icon */}
+                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#ec4899] via-[#f43fd6] to-[#fb7185] flex items-center justify-center shadow-lg shadow-pink-500/25">
+                              <Mail className="w-7 h-7 text-white stroke-[2]" />
+                            </div>
+
+                            {/* Top Right Arrow Transition */}
+                            <div className="relative w-6 h-6 flex items-center justify-center text-zinc-400 group-hover:text-[#ff2a85] transition-colors duration-300 mt-1">
+                              <ArrowUpRight className="w-6 h-6 absolute transition-all duration-300 group-hover:opacity-0 group-hover:scale-75" />
+                              <ArrowRight className="w-6 h-6 absolute transition-all duration-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:scale-110" />
+                            </div>
+                          </div>
+
+                          {/* Main Text Content Below Header */}
+                          <div className="flex flex-col gap-2">
+                            <span className="text-xs font-semibold tracking-widest text-zinc-400 uppercase">
+                              E M A I L
+                            </span>
+
+                            {/* Email with Serif Font and Neon Pink Color */}
+                            <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#ff3385] tracking-tight leading-tight break-words">
+                              machochosarafina0@gmail.com
+                            </h3>
+
+                            <p className="text-sm text-zinc-400 leading-relaxed mt-2">
+                              For press, bookings &amp; long-form pitches.
+                            </p>
+                          </div>
           </motion.a>
 
           {/* WhatsApp */}
           <motion.a
-            href="https://wa.me/5491100000000"
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.35, duration: 0.6 }}
-            whileHover={{ scale: 1.02, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="group relative flex items-center gap-4 px-7 py-5 rounded-2xl overflow-hidden
-                       bg-card border border-border hover:border-primary/30
-                       hover:shadow-lg hover:shadow-primary/8 transition-all duration-300"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="relative flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-green-500/10 flex items-center justify-center flex-shrink-0">
-                <MessageCircle className="w-5 h-5 text-green-500" />
-              </div>
-              <div className="text-left">
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">WhatsApp</p>
-                <p className="font-semibold text-sm">+54 911 0000 0000</p>
-              </div>
-              <ArrowUpRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all duration-300 ml-1" />
-            </div>
+            href="https://wa.me/254114049504"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.35, duration: 0.6 }}
+                  whileHover={{ scale: 1.02, y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="group relative flex flex-col justify-between p-7 rounded-3xl overflow-hidden
+                            bg-card/60 backdrop-blur-md text-white border border-white/10
+                            hover:border-[#ff2a85] hover:shadow-[0_0_30px_rgba(255,42,133,0.35)]
+                            transition-all duration-300 w-full max-w-sm"
+                >
+                  {/* Top Header Row: Pink Gradient App Icon & Arrow Transition */}
+                  <div className="flex items-start justify-between w-full mb-8">
+                    {/* Pink Gradient Container for WhatsApp Icon */}
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#ec4899] via-[#f43faf] to-[#fb7185] flex items-center justify-center shadow-lg shadow-pink-500/25">
+                      <MessageCircle className="w-7 h-7 text-white stroke-[2]" />
+                    </div>
+
+                    {/* Top-Right Arrow (Transitions from Up-Right to Right on hover) */}
+                    <div className="relative w-6 h-6 flex items-center justify-center text-zinc-400 group-hover:text-[#ff2a85] transition-colors duration-300 mt-1">
+                      <ArrowUpRight className="w-6 h-6 absolute transition-all duration-300 group-hover:opacity-0 group-hover:scale-75" />
+                      <ArrowRight className="w-6 h-6 absolute transition-all duration-300 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 group-hover:scale-110" />
+                    </div>
+                  </div>
+
+                  {/* Main Content Section */}
+                  <div className="flex flex-col gap-2">
+                    {/* Sub-label */}
+                    <span className="text-xs font-semibold tracking-[0.25em] text-zinc-400 uppercase">
+                      W H A T S A P P
+                    </span>
+
+                    {/* Phone Number with Serif Typography and Hot Pink Hover Transition */}
+                    <h3 className="text-2xl sm:text-3xl font-serif font-bold text-white group-hover:text-[#ff3385] tracking-tight leading-tight transition-colors duration-300 break-words">
+                      +254 114049504
+                    </h3>
+
+                    {/* Description Copy */}
+                    <p className="text-sm text-zinc-400 leading-relaxed mt-2">
+                      Fastest for quick chats &amp; on-set messages.
+                    </p>
+                  </div>
           </motion.a>
         </div>
 
@@ -88,7 +143,7 @@ export default function ContactSection() {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ delay: 0.6, duration: 0.6 }}
-          className="mt-20 pt-8 border-t border-border text-xs text-muted-foreground"
+          className="mt-7 pt-4 border-t border-border text-xs text-muted-foreground"
         >
           © {new Date().getFullYear()} Sarafina Machocho. All rights reserved.
         </motion.p>

@@ -1,4 +1,7 @@
 import { motion, useInView } from 'framer-motion';
+
+// eslint-disable-next-line no-unused-vars
+void motion;
 import { useRef } from 'react';
 
 export default function SectionTransition() {
