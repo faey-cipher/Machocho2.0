@@ -100,7 +100,7 @@ export default function HeroSection({ portraitImage }) {
               transition={{ delay: 0.3, duration: 0.8 }}
               className="text-[#A9A2C0] text-lg md:text-xl mt-8 leading-relaxed font-normal max-w-md mx-auto lg:mx-0"
             >
-              A multidisciplinary storyteller weaving truth through words, motion, sound and screen. Based between New York and Lisbon — moving wherever the story takes me.
+              A multidisciplinary storyteller weaving truth through words, motion, sound and screen — moving wherever the story takes me.
             </motion.p>
 
             {/* CTA buttons */}
