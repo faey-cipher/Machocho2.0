@@ -47,7 +47,7 @@ export default function ContactSection() {
           {/* Email */}
 
               <motion.a
-                    href="mailto:hello@avarivera.com"
+                    href="mailto:machochosarafinaO.com"
                     initial={{ opacity: 0, y: 20 }}
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: 0.25, duration: 0.6 }}
@@ -81,7 +81,7 @@ export default function ContactSection() {
 
                             {/* Email with Serif Font and Neon Pink Color */}
                             <h3 className="text-2xl sm:text-3xl font-serif font-bold text-[#ff3385] tracking-tight leading-tight break-words">
-                              machochosarafina0@gmail.com
+                              machochosarafinaO@gmail.com
                             </h3>
 
                             <p className="text-sm text-zinc-400 leading-relaxed mt-2">
