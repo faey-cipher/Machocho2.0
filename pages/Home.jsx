@@ -10,7 +10,7 @@ const IMAGES = {
   dance:      'https://media.base44.com/images/public/69ff36e8a9a1229c678221e2/275a94e62_generated_4e5f9750.png',
   singer:     'https://media.base44.com/images/public/69ff36e8a9a1229c678221e2/254a17b97_generated_6c7e535a.png',
   actress:    'https://media.base44.com/images/public/69ff36e8a9a1229c678221e2/2d04fd382_generated_d67a2a63.png',
-  portrait:   'journalism.jpg',
+  portrait:   'sara2.png',
   journalism: '/journalism.jpg',
 };
 
